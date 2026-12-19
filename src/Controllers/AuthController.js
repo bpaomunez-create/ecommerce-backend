@@ -22,11 +22,11 @@ async function registro(req, res) {
         const hash = await bcrypt.hash(password, 10);
         const nuevo = await Cliente.crearCliente(nombre, email.toLowerCase(), hash);
         res.status(201).json(nuevo);
-    } catch (error) {
-        console.error(error);
-        const errorMessage = error.message || 'Error interno del servidor';
-        res.status(500).json({ error: 'Error interno del servidor' });
-    }
+   } catch (error) {
+    console.error('ERROR LOGIN:', error.message);
+    console.error(error.stack);
+    res.status(500).json({ error: 'Error interno del servidor', detalle: error.message });
+}
 }
 async function login(req, res) {
     const { email, password } = req.body ?? {};
